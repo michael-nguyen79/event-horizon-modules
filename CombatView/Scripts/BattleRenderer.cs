@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using static CombatView.CombatViewAssets;
 using Object = UnityEngine.Object;
+using EntityId = CombatSimulation.Core.EntityId;
 
 namespace CombatView
 {

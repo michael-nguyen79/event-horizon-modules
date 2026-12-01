@@ -57,7 +57,11 @@ namespace CombatView
                     while (property.Next(true))
                     {
                         if (property.propertyType == SerializedPropertyType.ObjectReference && !property.objectReferenceValue &&
+#if UNITY_6000_6_OR_NEWER
+                            property.objectReferenceEntityIdValue != UnityEngine.EntityId.None)
+#else
                             property.objectReferenceInstanceIDValue != 0)
+#endif
                             problems.AppendLine($"{name}: {component.GetType().Name}.{property.propertyPath} is missing");
                     }
                 }

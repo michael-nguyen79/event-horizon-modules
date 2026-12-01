@@ -3,6 +3,7 @@ using CombatSimulation.Core;
 using CombatSimulation.Physics;
 using CombatView.Effects;
 using UnityEngine;
+using EntityId = CombatSimulation.Core.EntityId;
 
 namespace CombatView
 {

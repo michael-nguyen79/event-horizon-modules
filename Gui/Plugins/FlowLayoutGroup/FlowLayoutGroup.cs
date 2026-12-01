@@ -33,6 +33,14 @@ namespace UnityEngine.UI.Extensions
 
 		public Axis StartAxis { get { return m_StartAxis; } set { SetProperty(ref m_StartAxis, value); } }
 
+#if UNITY_6000_6_OR_NEWER
+        // uGUI 2.6 adds a maximum size. Keep the previous unlimited layout behavior.
+        private void SetLayoutInputForAxis(float min, float preferred, float flexible, int axis)
+        {
+            base.SetLayoutInputForAxis(min, float.PositiveInfinity, preferred, flexible, axis);
+        }
+#endif
+
 		public override void CalculateLayoutInputHorizontal()
 		{
 			if (StartAxis == Axis.Horizontal)
